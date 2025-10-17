@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Ocean Brand Colors */
+    --ocean-deep: 194 100% 15%;
+    --ocean-primary: 194 100% 25%;
+    --ocean-medium: 194 80% 40%;
+    --ocean-light: 194 70% 60%;
+    --aqua-glow: 180 100% 50%;
+    --coral: 16 100% 66%;
+    --pearl: 0 0% 100%;
+    --pearl-dark: 210 20% 92%;
+    --midnight: 194 100% 8%;
+
+    /* Semantic Tokens */
+    --background: 194 100% 8%;
+    --foreground: 0 0% 100%;
+
+    --card: 194 100% 12%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 194 100% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 194 100% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 100% 50%;
+    --secondary-foreground: 194 100% 8%;
+
+    --muted: 194 50% 20%;
+    --muted-foreground: 194 30% 70%;
+
+    --accent: 16 100% 66%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 194 40% 30%;
+    --input: 194 40% 30%;
+    --ring: 180 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-ocean: linear-gradient(180deg, hsl(194, 100%, 8%) 0%, hsl(194, 100%, 20%) 100%);
+    --gradient-aqua: linear-gradient(135deg, hsl(180, 100%, 50%) 0%, hsl(194, 80%, 40%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(194, 100%, 8%) 0%, hsl(194, 100%, 15%) 50%, hsl(194, 80%, 25%) 100%);
+    --gradient-coral: linear-gradient(135deg, hsl(16, 100%, 66%) 0%, hsl(30, 100%, 60%) 100%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(180 100% 50% / 0.3);
+    --shadow-deep: 0 20px 60px -15px hsl(194 100% 8% / 0.8);
+    --shadow-elegant: 0 10px 30px -10px hsl(194 100% 15% / 0.5);
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 194 100% 8%;
+    --foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-ocean);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-aqua-glow to-ocean-light bg-clip-text text-transparent;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(180 100% 50% / 0.5);
+  }
+
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(-5%) translateY(-5%); }
+    50% { transform: translateX(-10%) translateY(0); }
+    75% { transform: translateX(-5%) translateY(5%); }
+  }
+
+  @keyframes ripple {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  @keyframes bubble {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(-100vh) scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  .wave-animation {
+    animation: wave 8s ease-in-out infinite;
+  }
+}
